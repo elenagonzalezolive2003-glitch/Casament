@@ -1,0 +1,1034 @@
+/* =========================
+   GENERAL
+   ========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+
+  width: 100%;
+  min-height: 100%;
+
+  overflow-x: hidden;
+}
+
+body {
+  background: #f8f5ef;
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  color: #514238;
+}
+
+img {
+  display: block;
+
+  max-width: 100%;
+}
+
+
+/* =========================
+   COLORS
+   ========================= */
+
+:root {
+  --green: #61664A;
+  --green-dark: #40462f;
+
+  --cream: #f8f5ef;
+  --cream-dark: #eee8dd;
+
+  --brown: #514238;
+}
+
+
+/* =========================
+   PÀGINA
+   ========================= */
+
+.weekend-page {
+  width: 100%;
+}
+
+
+/* =========================
+   CONTENIDORS
+   ========================= */
+
+.section-inner {
+  width: min(100% - 48px, 950px);
+
+  margin: 0 auto;
+}
+
+.section-inner.narrow {
+  max-width: 700px;
+}
+
+
+/* =========================
+   HERO
+   ========================= */
+
+.weekend-hero {
+  position: relative;
+
+  width: 100%;
+
+  height: 85vh;
+  min-height: 620px;
+
+  overflow: hidden;
+
+  color: var(--cream);
+}
+
+.weekend-hero-image {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.weekend-hero-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(20, 24, 15, 0.18),
+      rgba(20, 24, 15, 0.62)
+    );
+}
+
+.weekend-hero-content {
+  position: absolute;
+
+  left: 50%;
+  bottom: 90px;
+
+  width: min(90%, 700px);
+
+  transform: translateX(-50%);
+
+  text-align: center;
+}
+
+.weekend-hero-small {
+  margin: 0 0 12px;
+
+  font-size: 13px;
+
+  letter-spacing: 0.28em;
+
+  text-transform: uppercase;
+}
+
+
+/* TÍTOL PRINCIPAL */
+
+.weekend-hero h1 {
+  margin: 0;
+
+  font-family: "Pinyon Script", cursive;
+
+  font-size: 95px;
+
+  font-weight: 400;
+
+  line-height: 0.9;
+}
+
+.weekend-hero-dates {
+  margin: 30px 0 0;
+
+  font-size: 16px;
+
+  letter-spacing: 0.13em;
+}
+
+
+/* BOTÓ TORNAR */
+
+.back-button {
+  position: absolute;
+
+  top: 25px;
+  left: 25px;
+
+  z-index: 5;
+
+  padding: 10px 15px;
+
+  border:
+    1px solid rgba(248, 245, 239, 0.75);
+
+  color: var(--cream);
+
+  font-size: 14px;
+
+  text-decoration: none;
+
+  backdrop-filter: blur(5px);
+
+  background:
+    rgba(97, 102, 74, 0.20);
+}
+
+
+/* =========================
+   INTRO
+   ========================= */
+
+.weekend-intro {
+  padding: 95px 24px;
+
+  text-align: center;
+
+  background: var(--cream);
+}
+
+
+/* TEXT MANUSCRIT */
+
+.section-script {
+  margin: 0 0 18px;
+
+  font-family: "Pinyon Script", cursive;
+
+  font-size: 42px;
+
+  font-weight: 400;
+
+  line-height: 1.1;
+
+  color: var(--green);
+}
+
+.section-script.light {
+  color: var(--cream);
+}
+
+.intro-text {
+  max-width: 620px;
+
+  margin: 0 auto 18px;
+
+  font-size: 19px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================
+   TÍTOLS DE SECCIÓ
+   ========================= */
+
+.section-heading {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 25px;
+
+  margin-bottom: 50px;
+}
+
+.section-heading.centered {
+  justify-content: center;
+
+  text-align: center;
+}
+
+.section-number {
+  margin: 0;
+
+  font-size: 13px;
+
+  letter-spacing: 0.20em;
+
+  color: var(--green);
+}
+
+.section-number.light {
+  color:
+    rgba(248, 245, 239, 0.70);
+}
+
+.section-heading h2 {
+  margin: -6px 0 0;
+
+  font-size: 30px;
+
+  font-weight: 400;
+
+  letter-spacing: 0.16em;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================
+   INSTAL·LACIONS
+   ========================= */
+
+.facilities-section {
+  padding: 100px 0;
+
+  background: var(--cream-dark);
+}
+
+.facilities-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.2fr)
+    minmax(0, 0.8fr);
+
+  gap: 55px;
+
+  align-items: center;
+}
+
+.facilities-main img {
+  width: 100%;
+
+  height: 480px;
+
+  object-fit: cover;
+
+  box-shadow:
+    0 12px 35px
+    rgba(81, 66, 56, 0.12);
+}
+
+.facilities-text p {
+  margin: 0 0 20px;
+
+  font-size: 17px;
+
+  line-height: 1.8;
+}
+
+
+/* GALERIA */
+
+.facilities-gallery {
+  display: grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap: 24px;
+
+  margin-top: 55px;
+}
+
+.facilities-gallery figure {
+  margin: 0;
+}
+
+.facilities-gallery img {
+  width: 100%;
+
+  height: 300px;
+
+  object-fit: cover;
+}
+
+.facilities-gallery figcaption {
+  padding-top: 10px;
+
+  font-size: 13px;
+
+  letter-spacing: 0.12em;
+
+  text-transform: uppercase;
+}
+
+
+/* ETIQUETES */
+
+.facilities-extra {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  justify-content: center;
+
+  gap: 12px;
+
+  margin-top: 45px;
+}
+
+.facilities-extra span {
+  padding: 10px 15px;
+
+  border:
+    1px solid rgba(97, 102, 74, 0.45);
+
+  font-size: 13px;
+
+  letter-spacing: 0.10em;
+
+  text-transform: uppercase;
+
+  color: var(--green);
+}
+
+
+/* =========================
+   PLA DEL CAP DE SETMANA
+   ========================= */
+
+.plan-section {
+  padding: 110px 24px;
+
+  background: var(--cream);
+}
+
+.timeline {
+  position: relative;
+
+  margin-top: 65px;
+}
+
+.timeline::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+
+  left: 65px;
+
+  width: 1px;
+
+  background:
+    rgba(97, 102, 74, 0.35);
+}
+
+.timeline-day {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    130px 1fr;
+
+  gap: 35px;
+
+  padding-bottom: 65px;
+}
+
+.timeline-day:last-child {
+  padding-bottom: 0;
+}
+
+
+/* CERCLE DATA */
+
+.timeline-date {
+  position: relative;
+
+  z-index: 2;
+
+  width: 90px;
+  height: 90px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+  align-items: center;
+
+  background: var(--green);
+
+  color: var(--cream);
+
+  border-radius: 50%;
+}
+
+.timeline-date span {
+  font-family: "Pinyon Script", cursive;
+
+  font-size: 48px;
+
+  font-weight: 400;
+
+  line-height: 0.7;
+}
+
+.timeline-date small {
+  margin-top: 8px;
+
+  font-size: 10px;
+
+  letter-spacing: 0.18em;
+}
+
+
+/* TEXT TIMELINE */
+
+.timeline-content {
+  padding-top: 5px;
+}
+
+.timeline-content h3 {
+  margin: 0 0 18px;
+
+  font-family: "Pinyon Script", cursive;
+
+  font-size: 45px;
+
+  font-weight: 400;
+
+  color: var(--green);
+}
+
+.timeline-content p {
+  margin: 0 0 11px;
+
+  font-size: 16px;
+
+  line-height: 1.7;
+}
+
+
+
+
+/* =========================
+   RESTAURANT
+   ========================= */
+
+.restaurant-section {
+  padding: 100px 24px;
+  background: var(--green);
+  color: var(--cream);
+}
+
+.restaurant-card {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 38px;
+  border: 1px solid rgba(248, 245, 239, 0.35);
+  text-align: center;
+}
+
+.restaurant-label {
+  margin: 0 0 15px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+}
+
+.restaurant-card h3 {
+  margin: 0 0 20px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 25px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.3;
+}
+
+.restaurant-card p {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.restaurant-card p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* =========================
+   COMENTARIS
+   ========================= */
+
+.requests-section {
+  padding: 110px 24px;
+
+  background: var(--cream);
+
+  text-align: center;
+}
+
+.requests-section h2 {
+  margin: 0 0 20px;
+
+  font-size: 28px;
+
+  font-weight: 400;
+
+  letter-spacing: 0.13em;
+
+  text-transform: uppercase;
+}
+
+.requests-intro {
+  max-width: 550px;
+
+  margin: 0 auto 40px;
+
+  font-size: 16px;
+
+  line-height: 1.7;
+}
+
+
+/* FORMULARI */
+
+.requests-form {
+  max-width: 550px;
+
+  margin: 0 auto;
+
+  text-align: left;
+}
+
+.requests-form label {
+  display: block;
+
+  margin-bottom: 10px;
+
+  font-size: 15px;
+
+  font-weight: 700;
+}
+
+.requests-form textarea {
+  width: 100%;
+
+  padding: 16px;
+
+  resize: vertical;
+
+  border:
+    1px solid rgba(97, 102, 74, 0.35);
+
+  background:
+    rgba(255, 255, 255, 0.60);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: 16px;
+
+  color: var(--brown);
+}
+
+.requests-form textarea:focus {
+  outline: none;
+
+  border-color: var(--green);
+}
+
+.requests-button {
+  width: 100%;
+
+  margin-top: 18px;
+
+  padding: 14px;
+
+  border:
+    1px solid var(--green);
+
+  background: var(--green);
+
+  color: var(--cream);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: 15px;
+
+  cursor: pointer;
+}
+
+.request-status {
+  min-height: 24px;
+
+  margin: 15px 0 0;
+
+  text-align: center;
+
+  font-size: 14px;
+  font-style: italic;
+
+  opacity: 0;
+
+  transition: opacity 0.25s ease;
+}
+
+.request-status.success,
+.request-status.error {
+  opacity: 1;
+}
+
+.request-status.success {
+  color: var(--green);
+}
+
+.request-status.error {
+  color: #8a4f45;
+}
+
+.requests-button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+
+/* GRÀCIES */
+
+.requests-note {
+  margin-top: 30px;
+
+  font-family: "Pinyon Script", cursive;
+
+  font-size: 38px;
+
+  font-weight: 400;
+
+  color: var(--green);
+}
+
+
+/* =========================
+   FOOTER
+   ========================= */
+
+.weekend-footer {
+  padding: 65px 20px;
+
+  text-align: center;
+
+  background: var(--green-dark);
+
+  color: var(--cream);
+}
+
+.footer-names {
+  margin: 0 0 8px;
+
+  font-family: "Pinyon Script", cursive;
+
+  font-size: 48px;
+
+  font-weight: 400;
+}
+
+.weekend-footer p:last-child {
+  margin: 0;
+
+  font-size: 12px;
+
+  letter-spacing: 0.20em;
+}
+
+
+/* =========================
+   MÒBIL
+   ========================= */
+
+@media (max-width: 600px) {
+
+  .section-inner {
+    width:
+      min(100% - 36px, 950px);
+  }
+
+
+  /* =====================
+     HERO
+     ===================== */
+
+  .weekend-hero {
+    height: 78vh;
+
+    min-height: 560px;
+  }
+
+
+  /* Pugem tot el bloc:
+     Lluc & Elena
+     L'Arcada de Fares
+     dates
+  */
+
+  .weekend-hero-content {
+    bottom: 115px;
+  }
+
+
+  /* LLUC & ELENA */
+
+  .weekend-hero-small {
+    position: relative;
+
+    top: -18px;
+
+    margin-bottom: 5px;
+
+    font-size: 14px;
+  }
+
+
+  /* L'ARCADA DE FARES */
+
+  .weekend-hero h1 {
+    font-size: 88px;
+
+    line-height: 0.86;
+  }
+
+
+  /* DATES */
+
+  .weekend-hero-dates {
+    margin-top: 22px;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    letter-spacing: 0.10em;
+  }
+
+
+  .back-button {
+    top: 18px;
+    left: 18px;
+
+    font-size: 12px;
+  }
+
+
+  /* =====================
+     INTRO
+     ===================== */
+
+  .weekend-intro {
+    padding: 45px 20px;
+  }
+
+  .weekend-intro .section-script {
+    margin-bottom: 10px;
+
+    font-size: 32px;
+
+    line-height: 1;
+
+    white-space: nowrap;
+  }
+
+  .intro-text {
+    font-size: 16px;
+  }
+
+
+  /* =====================
+     TÍTOLS DE SECCIÓ
+     ===================== */
+
+  .section-heading {
+    align-items: baseline;
+
+    gap: 10px;
+
+    margin-bottom: 25px;
+  }
+
+  .section-heading.centered {
+    justify-content: flex-start;
+
+    text-align: left;
+  }
+
+  .section-heading h2 {
+    font-size: 20px;
+
+    line-height: 1.35;
+
+    letter-spacing: 0.10em;
+  }
+
+
+  /* 01 / 02 / 03 */
+
+  .section-number {
+    flex-shrink: 0;
+
+    font-size: 20px;
+
+    line-height: 1;
+
+    transform: translateY(-8px);
+  }
+
+
+  /* LA CASA / TRES DIES / SENSE PRESSES */
+
+  .section-heading .section-script {
+    margin-bottom: 10px;
+
+    font-size: 36px;
+
+    line-height: 1;
+
+    white-space: nowrap;
+  }
+
+
+  /* "Tres dies per celebrar"
+     una mica més petit perquè càpiga
+  */
+
+  .plan-section .section-script {
+    font-size: 34px;
+
+    white-space: nowrap;
+  }
+
+
+  /* =====================
+     INSTAL·LACIONS
+     ===================== */
+
+  .facilities-section {
+    padding: 55px 0;
+  }
+
+  .facilities-grid {
+    grid-template-columns: 1fr;
+
+    gap: 30px;
+  }
+
+  .facilities-main img {
+    height: 330px;
+  }
+
+  .facilities-text p {
+    font-size: 17px;
+
+    line-height: 1.75;
+  }
+
+  .facilities-gallery {
+    gap: 12px;
+
+    margin-top: 40px;
+  }
+
+  .facilities-gallery img {
+    height: 190px;
+  }
+
+  .facilities-gallery figcaption {
+    font-size: 10px;
+  }
+
+  .facilities-extra {
+    justify-content: flex-start;
+  }
+
+
+  /* =====================
+     PLA DEL CAP DE SETMANA
+     ===================== */
+
+  .plan-section {
+    padding: 55px 20px;
+  }
+
+  .timeline {
+    margin-top: 40px;
+  }
+
+  .timeline::before {
+    left: 36px;
+  }
+
+  .timeline-day {
+    grid-template-columns:
+      75px 1fr;
+
+    gap: 20px;
+
+    padding-bottom: 45px;
+  }
+
+  .timeline-date {
+    width: 72px;
+    height: 72px;
+  }
+
+  .timeline-date span {
+    font-size: 40px;
+  }
+
+  .timeline-content h3 {
+    font-size: 43px;
+  }
+
+  .timeline-content p {
+    font-size: 15px;
+
+    line-height: 1.7;
+  }
+
+
+
+
+
+  .restaurant-section {
+    padding: 55px 20px;
+  }
+
+  .restaurant-card {
+    padding: 28px 24px;
+  }
+
+  .restaurant-card p {
+    font-size: 17px;
+  }
+
+
+  /* =====================
+     COMENTARIS
+     ===================== */
+
+  .requests-section {
+    padding: 55px 20px;
+  }
+
+  .requests-section h2 {
+    font-size: 23px;
+  }
+
+  .requests-note {
+    font-size: 36px;
+  }
+
+}

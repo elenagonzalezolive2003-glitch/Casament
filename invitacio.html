@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>La nostra invitació</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Ballet + Tangerine -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Tangerine:wght@400;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="invitacio.css">
+</head>
+
+<body>
+
+  <main class="invitation-page">
+
+    <!-- =========================
+         PRIMERA PART: PEDRA
+         ========================= -->
+
+    <section class="hero-stone">
+
+      <section class="invitation-scene">
+
+        <!-- PLANTA -->
+        <img
+          src="images/planta.png"
+          alt=""
+          class="olive-plant"
+        >
+
+        <!-- SOBRE -->
+        <img
+          src="images/sobre_obert.png"
+          alt=""
+          class="open-envelope"
+        >
+
+        <!-- POSTAL -->
+        <div class="postcard-wrapper">
+
+          <img
+            src="images/postal1.png"
+            alt="Invitació del casament"
+            class="postcard"
+          >
+
+          <div class="postcard-content">
+
+            <!-- NOMS -->
+            <div class="postcard-names">
+
+              <div class="name-line first-line">
+                <span>Lluc</span>
+                <span class="and">i</span>
+              </div>
+
+              <div class="name-line second-line">
+                <span>Elena</span>
+              </div>
+
+            </div>
+
+            <!-- DATA -->
+            <div class="wedding-date">
+
+              <span>01</span>
+              <span class="date-line"></span>
+
+              <span>05</span>
+              <span class="date-line"></span>
+
+              <span>27</span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </section>
+
+
+    <!-- =========================
+         SEGONA PART: PAPER
+         ========================= -->
+
+    <section class="paper-section">
+
+      <!-- VORA PAPER TRENCAT -->
+      <img
+        src="images/paper-tear-top.png"
+        alt=""
+        class="paper-tear-top"
+      >
+
+
+      <!-- =========================
+           COMPTE ENRERE
+           ========================= -->
+
+      <section class="countdown-section">
+
+        <p class="countdown-title">
+          Ja només falten...
+        </p>
+
+        <div class="countdown">
+
+          <div class="countdown-item">
+            <span id="days" class="countdown-number">000</span>
+            <span class="countdown-label">dies</span>
+          </div>
+
+          <div class="countdown-item">
+            <span id="hours" class="countdown-number">00</span>
+            <span class="countdown-label">hores</span>
+          </div>
+
+          <div class="countdown-item">
+            <span id="minutes" class="countdown-number">00</span>
+            <span class="countdown-label">minuts</span>
+          </div>
+
+          <div class="countdown-item">
+            <span id="seconds" class="countdown-number">00</span>
+            <span class="countdown-label">segons</span>
+          </div>
+
+        </div>
+
+        <p
+          id="countdown-finished"
+          class="countdown-finished"
+        ></p>
+
+      </section>
+
+
+      <!-- =========================
+           DETALLS DEL DIA
+           ========================= -->
+
+      <section class="details-section">
+
+        <h2 class="details-main-title">
+          Els detalls del dia
+        </h2>
+
+
+        <!-- =====================
+             CERIMÒNIA
+             ===================== -->
+
+        <article class="detail-card">
+
+          <!-- TÍTOL + ICONA -->
+          <div class="detail-heading">
+
+            <h3 class="detail-title">
+              Cerimònia
+            </h3>
+
+            <img
+              src="images/icon-anells.png"
+              alt=""
+              class="detail-icon"
+            >
+
+          </div>
+
+
+          <!-- FOTO + INFORMACIÓ -->
+          <div class="detail-content">
+
+            <div class="detail-stamp-wrapper">
+
+              <img
+                src="images/stamp-esglesia.png"
+                alt="Segell de l'església de Sant Esteve de Bordils"
+                class="detail-stamp"
+              >
+
+            </div>
+
+
+            <div class="detail-info">
+
+              <p class="detail-description">
+                Celebrarem el casament a l'església de Sant Esteve
+                de Bordils a les 16:00.
+              </p>
+
+              <a
+                href="https://maps.app.goo.gl/kkEbeZKujpUhiQ6J8"
+                target="_blank"
+                rel="noopener"
+                class="details-button"
+              >
+                Obrir Google Maps
+              </a>
+
+            </div>
+
+          </div>
+
+        </article>
+
+
+        <!-- =====================
+             SOPAR
+             ===================== -->
+
+        <article class="detail-card">
+
+          <!-- TÍTOL + ICONA -->
+          <div class="detail-heading">
+
+            <h3 class="detail-title">
+              Convit
+            </h3>
+
+            <img
+              src="images/icon-copa.png"
+              alt=""
+              class="detail-icon"
+            >
+
+          </div>
+
+
+          <!-- FOTO + INFORMACIÓ -->
+          <div class="detail-content">
+
+            <div class="detail-stamp-wrapper">
+
+              <img
+                src="images/stamp-sopar.png"
+                alt="Segell de l'Arcada de Fares"
+                class="detail-stamp"
+              >
+
+            </div>
+
+
+            <div class="detail-info">
+
+              <p class="detail-description">
+                En acabar la cerimònia continuarem la celebració
+                amb un sopar a l'Arcada de Fares a partir de les 18:30.
+              </p>
+
+              <a
+                href="https://maps.app.goo.gl/JSMNuNgeAcc4vJ7b7"
+                target="_blank"
+                rel="noopener"
+                class="details-button"
+              >
+                Obrir Google Maps
+              </a>
+
+            </div>
+
+          </div>
+
+        </article>
+
+      </section>
+
+    </section>
+
+        <!-- =========================
+         TRANSICIÓ CAP DE SETMANA
+         ========================= -->
+
+    <div class="weekend-transition">
+      <img
+        src="images/semicirculo.png"
+        alt=""
+        class="weekend-transition-image"
+      >
+    </div>
+
+
+    <!-- =========================
+         CAP DE SETMANA
+         ========================= -->
+
+    <section class="weekend-section">
+
+      <div class="weekend-content">
+
+        <h2 class="weekend-title">
+          Celebrem tot<br>
+          el cap de setmana
+        </h2>
+
+        <p class="weekend-text">
+          De Divendres a Diumenge
+        </p>
+
+        <img
+          src="images/separador.png"
+          alt=""
+          class="weekend-separator"
+        >
+
+        <img
+          src="images/perfil-casa.png"
+          alt="Perfil de la casa"
+          class="weekend-house"
+        >
+
+        <a
+          href="finde.html"
+          class="weekend-button"
+        >
+          Tota la informació
+        </a>
+
+      </div>
+
+    </section>
+
+        <!-- =========================
+         RSVP / CONFIRMAR ASSISTÈNCIA
+         ========================= -->
+
+    <section class="rsvp-section">
+
+      <div class="rsvp-overlay">
+
+        <div class="rsvp-paper">
+
+          <h2 class="rsvp-title">Confirmar l'assistència</h2>
+
+          <p class="rsvp-subtitle">
+            Ens farà molta il·lusió celebrar aquest dia amb vosaltres.
+            Si us plau, ompliu aquest formulari.
+          </p>
+
+          <form class="rsvp-form" id="rsvp-form">
+
+            <!-- =====================
+                PERSONA PRINCIPAL
+                ===================== -->
+
+            <div class="rsvp-field">
+              <label for="guest-name">
+                Nom i cognom
+              </label>
+
+              <input
+                type="text"
+                id="guest-name"
+                name="guest-name"
+                placeholder="Nom i cognom"
+              >
+            </div>
+
+
+            <!-- =====================
+                CERIMÒNIA
+                ===================== -->
+
+            <div class="rsvp-field">
+
+              <p class="rsvp-question">
+                Vindràs a la cerimònia?
+              </p>
+
+              <p class="rsvp-help">
+                Dissabte a les 16:00
+              </p>
+
+              <div class="rsvp-options">
+
+                <label class="rsvp-option">
+                  <input
+                    type="radio"
+                    name="ceremony"
+                    value="yes"
+                  >
+                  <span>Sí</span>
+                </label>
+
+                <label class="rsvp-option">
+                  <input
+                    type="radio"
+                    name="ceremony"
+                    value="no"
+                  >
+                  <span>No</span>
+                </label>
+
+              </div>
+
+            </div>
+
+
+            <!-- =====================
+                RESTA DEL FORMULARI
+                Només si ve a la cerimònia
+                ===================== -->
+
+            <div id="attendance-details" hidden>
+
+
+              <!-- =====================
+                  SOPAR
+                  ===================== -->
+
+              <div class="rsvp-field">
+
+                <p class="rsvp-question">
+                  I et quedaràs al sopar?
+                </p>
+
+                <div class="rsvp-options">
+
+                  <label class="rsvp-option">
+                    <input
+                      type="radio"
+                      name="dinner"
+                      value="yes"
+                    >
+                    <span>Sí</span>
+                  </label>
+
+                  <label class="rsvp-option">
+                    <input
+                      type="radio"
+                      name="dinner"
+                      value="no"
+                    >
+                    <span>No</span>
+                  </label>
+
+                </div>
+
+              </div>
+
+
+              <!-- =====================
+                  INTOLERÀNCIES
+                  ===================== -->
+
+              <div class="rsvp-field">
+
+                <label for="main-allergies">
+                  Intoleràncies o restriccions alimentàries
+                </label>
+
+                <textarea
+                  id="main-allergies"
+                  name="main-allergies"
+                  rows="3"
+                  placeholder="Si no en tens, pots deixar-ho en blanc"
+                ></textarea>
+
+              </div>
+
+
+              <!-- =====================
+                  NITS
+                  ===================== -->
+
+              <div class="rsvp-field">
+
+                <label for="main-stay">
+                  Et quedaràs alguna nit?
+                </label>
+
+                <select
+                  id="main-stay"
+                  name="main-stay"
+                  class="rsvp-select"
+                >
+
+                  <option value="">
+                    Selecciona una opció
+                  </option>
+
+                  <option value="friday-sunday">
+                    Divendres - Dissabte - Diumenge
+                  </option>
+
+                  <option value="friday-saturday">
+                    Divendres - Dissabte
+                  </option>
+
+                  <option value="saturday-sunday">
+                    Dissabte - Diumenge
+                  </option>
+
+                  <option value="none">
+                    Nope, arribo i marxo dissabte
+                  </option>
+
+                </select>
+
+              </div>
+
+
+              <!-- =====================
+                  NOMBRE DE CONVIDATS
+                  ===================== -->
+
+              <div class="rsvp-field">
+
+                <label for="guest-count">
+                  Quants convidats sereu?
+                </label>
+
+                <p class="rsvp-help">
+                  Comptant-te a tu.
+                </p>
+
+                <select
+                  id="guest-count"
+                  name="guest-count"
+                  class="rsvp-select"
+                >
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                </select>
+
+              </div>
+
+
+              <!-- =====================
+                  MATEIXES NITS?
+                  ===================== -->
+
+              <div
+                class="rsvp-field conditional-field"
+                id="same-nights-field"
+                hidden
+              >
+
+                <p class="rsvp-question">
+                  Us quedareu tots les mateixes nits?
+                </p>
+
+                <div class="rsvp-options">
+
+                  <label class="rsvp-option">
+                    <input
+                      type="radio"
+                      name="same-nights"
+                      value="yes"
+                    >
+                    <span>Sí</span>
+                  </label>
+
+                  <label class="rsvp-option">
+                    <input
+                      type="radio"
+                      name="same-nights"
+                      value="no"
+                    >
+                    <span>No</span>
+                  </label>
+
+                </div>
+
+              </div>
+
+
+              <!-- =====================
+                  CONVIDATS EXTRA
+                  ===================== -->
+
+              <div id="extra-guests"></div>
+
+
+              <!-- =====================
+                  COMENTARIS
+                  ===================== -->
+
+              <div class="rsvp-field rsvp-comments">
+
+                <label for="comments">
+                  Hi ha alguna cosa més que ens vulguis explicar?
+                </label>
+
+                <textarea
+                  id="comments"
+                  name="comments"
+                  rows="4"
+                  placeholder="Comentaris, dubtes o qualsevol cosa que vulguis que sapiguem..."
+                ></textarea>
+
+              </div>
+
+
+              <!-- =====================
+                  FINAL
+                  ===================== -->
+
+              <div class="rsvp-thank-you">
+
+                <p>
+                  Moltíssimes gràcies per respondre.
+                </p>
+
+                <p>
+                  Tenim moltes ganes de veure'ns i celebrar-ho tots junts ♡
+                </p>
+
+              </div>
+
+            </div>
+
+
+            <div class="rsvp-submit-wrapper">
+
+              <button
+                type="submit"
+                class="rsvp-button"
+              >
+                Enviar resposta
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="gifts-section">
+
+      <div class="gifts-content">
+
+        <div class="gift-click-hint" aria-hidden="true">
+          <span>Clica aquí</span>
+          <img
+            src="images/fletxa.png"
+            alt=""
+            class="gift-click-arrow-image"
+          >
+        </div>
+
+        <img
+          id="giftImage"
+          src="images/regalos-delante.png"
+          alt="Regals"
+          class="gift-image gift-left"
+          tabindex="0"
+          role="button"
+          aria-label="Girar el dibuix dels regals"
+          aria-pressed="false"
+        >
+
+        <p class="gifts-details-title">
+          Petits Detalls ...
+        </p>
+
+        <div class="gift-back-notes" aria-live="polite">
+          <p class="gift-back-note">
+            Per nosaltres, el més important és la vostra companyia
+          </p>
+
+          <p class="gift-back-note">
+            Si tot i així voleu fer algun regalet:<br>
+            <strong>IBAN EXEMPLE</strong>
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="invitacio.js"></script>
+
+</body>
+
+</html>

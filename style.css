@@ -1,0 +1,312 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+
+  animation: page-enter 0.7s ease both;
+}
+
+body.is-leaving {
+  animation: page-leave 0.45s ease both;
+  pointer-events: none;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes page-leave {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  body.is-leaving {
+    animation: none;
+  }
+}
+
+.hero {
+  min-height: 100vh;
+
+  background-image: url("images/fondo.jpg");
+  background-size: cover;
+  background-position: center;
+
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 40px 24px;
+}
+
+.content {
+  width: min(100%, 420px);
+
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.small-title {
+  margin: 0 0 25px;
+
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+h1 {
+  margin: 0 0 40px;
+
+  font-family: "Mea Culpa", cursive;
+  font-size: 90px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1;
+}
+
+.open-text {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.envelope-button {
+  border: 0;
+  padding: 0;
+
+  background: transparent;
+
+  cursor: pointer;
+}
+
+.envelope {
+  display: block;
+
+  width: 100%;
+  max-width: 340px;
+
+  height: auto;
+}
+
+.menu-button {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+
+  border: 0;
+  background: transparent;
+
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.guest-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 25px;
+  width: 100%;
+}
+
+.guest-input {
+  border: 1px solid rgba(80, 65, 45, 0.25);
+
+  background: rgba(255, 250, 240, 0.65);
+
+  padding: 8px 10px;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-style: italic;
+
+  color: #3d342e;
+
+  outline: none;
+
+  border-radius: 4px;
+
+  text-align: center;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.guest-input::placeholder {
+  color: #5f554d;
+  opacity: 0.85;
+}
+
+.guest-input:focus {
+  background: rgba(255, 250, 240, 0.9);
+  border-color: rgba(80, 65, 45, 0.5);
+}
+
+.guest-name {
+  width: 140px;
+}
+
+.guest-surname {
+  width: 190px;
+}
+
+.guest-message {
+  min-height: 20px;
+
+  margin: 10px 0 0;
+
+  font-size: 14px;
+  font-style: italic;
+
+  color: #6b4636;
+
+  opacity: 0;
+
+  transition: opacity 0.25s ease;
+}
+
+.guest-message.visible {
+  opacity: 1;
+}
+
+/* =========================
+   SELECTOR CONVIDAT DUPLICAT
+   ========================= */
+
+.guest-selector {
+  width: 100%;
+  max-width: 350px;
+
+  margin-top: 18px;
+  padding: 18px;
+
+  border:
+    1px solid rgba(80, 65, 45, 0.25);
+
+  background:
+    rgba(255, 250, 240, 0.86);
+
+  text-align: left;
+}
+
+.guest-selector-title {
+  margin: 0 0 15px;
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.5;
+
+  text-align: center;
+
+  color: #3d342e;
+}
+
+.guest-selector-options {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.guest-selector-option {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 10px 12px;
+
+  border:
+    1px solid rgba(80, 65, 45, 0.20);
+
+  background:
+    rgba(255, 255, 255, 0.55);
+
+  cursor: pointer;
+}
+
+.guest-selector-option span {
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: 14px;
+
+  color: #3d342e;
+}
+
+.guest-selector-button {
+  width: 100%;
+
+  margin-top: 15px;
+  padding: 11px 15px;
+
+  border:
+    1px solid #61664A;
+
+  background: #61664A;
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: 14px;
+
+  color: #f8f5ef;
+
+  cursor: pointer;
+}
+
+.guest-selector-button:disabled {
+  opacity: 0.6;
+}
+
+@media (max-width: 480px) {
+
+  .hero {
+    padding: 32px 20px;
+  }
+
+  h1 {
+    font-size: 80px;
+  }
+
+  .envelope {
+    max-width: 400px;
+  }
+}

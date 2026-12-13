@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>El nostre casament</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mea+Culpa&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <main class="hero">
+
+    <button class="menu-button" aria-label="Obrir menú">
+      ☰
+    </button>
+
+    <div class="content">
+
+      <p class="small-title">
+        JA QUEDA MENYS<br>
+        PEL GRAN DIA!
+      </p>
+
+      <h1>Lluc i Elena</h1>
+
+      <p class="open-text">
+        OBRIU-HO EN UN CLICK!
+      </p>
+
+      <button class="envelope-button" id="envelopeButton">
+        <img
+          src="images/sobre_tancat.png"
+          alt="Obrir la invitació"
+          class="envelope"
+        >
+      </button>
+
+      <div class="guest-form">
+        <input
+            type="text"
+            id="guestName"
+            class="guest-input guest-name"
+            placeholder="Nom"
+        >
+
+        <input
+            type="text"
+            id="guestSurname"
+            class="guest-input guest-surname"
+            placeholder="Cognom"
+        >
+      </div>
+
+      <p id="guestMessage" class="guest-message"></p>
+
+    </div>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
