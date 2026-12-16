@@ -2,6 +2,7 @@
 // SUPABASE
 // ==========================================
 
+// Configuració pública; si canvies de projecte, actualitza també script.js.
 const SUPABASE_URL =
   "https://wfansspjzumocoyjfxap.supabase.co";
 
@@ -14,13 +15,19 @@ const supabaseClient =
     SUPABASE_KEY
   );
 
+// Clau pública d'EmailJS; els IDs de servei i plantilla són al send().
+emailjs.init({
+  publicKey: "dHdsT50ZH6ki086dD"
+});
+
 
 // ==========================================
 // COMPTE ENRERE
 // ==========================================
 
+// Actualitza aquesta data si canvien el dia o l'hora de la cerimònia.
 const weddingDate =
-  new Date("2027-05-01T16:00:00+02:00");
+  new Date("2027-05-01T17:00:00+02:00");
 
 const daysElement =
   document.querySelector("#days");
@@ -180,6 +187,16 @@ rsvpStatusMessage.style.fontStyle =
 
 rsvpStatusMessage.style.color =
   "#61664A";
+
+rsvpStatusMessage.setAttribute(
+  "role",
+  "status"
+);
+
+rsvpStatusMessage.setAttribute(
+  "aria-live",
+  "polite"
+);
 
 document
   .querySelector(".rsvp-submit-wrapper")
@@ -397,7 +414,7 @@ function updateExtraGuests() {
             </option>
 
             <option value="none">
-              Nope, arriba i marxa dissabte
+              No es quedarà cap nit
             </option>
 
           </select>
@@ -1640,6 +1657,61 @@ function collectFormData() {
   };
 }
 
+// Adapta les dades validades al camp de missatge de la plantilla EmailJS.
+function formatRsvpEmail(formData) {
+
+  const stayLabels = {
+    "friday-sunday":
+      "Divendres a dissabte i dissabte a diumenge",
+    "friday-saturday":
+      "Divendres a dissabte",
+    "saturday-sunday":
+      "Dissabte a diumenge",
+    none:
+      "No es quedarà cap nit"
+  };
+
+  const yesNo = value =>
+    value ? "Sí" : "No";
+
+  const stayLabel = stay =>
+    stayLabels[stay] || "No especificat";
+
+  const lines = [
+    `Cerimònia: ${yesNo(formData.ceremony)}`
+  ];
+
+  if (formData.ceremony) {
+
+    lines.push(
+      `Sopar: ${yesNo(formData.dinner)}`,
+      `Nits: ${stayLabel(formData.stay)}`,
+      `Intoleràncies o restriccions: ${formData.allergies || "Cap indicada"}`
+    );
+
+    formData.extraGuests.forEach(
+      (extraGuest, index) => {
+
+        lines.push(
+          "",
+          `Convidat/da ${index + 1}: ${extraGuest.name} ${extraGuest.surname}`,
+          `Cerimònia: ${yesNo(extraGuest.ceremony)}`,
+          `Sopar: ${yesNo(extraGuest.dinner)}`,
+          `Nits: ${stayLabel(extraGuest.stay)}`,
+          `Intoleràncies o restriccions: ${extraGuest.allergies || "Cap indicades"}`
+        );
+      }
+    );
+
+    lines.push(
+      "",
+      `Comentaris: ${formData.comments || "Cap"}`
+    );
+  }
+
+  return lines.join("\n");
+}
+
 
 // ==========================================
 // ENVIAR RSVP
@@ -1757,12 +1829,42 @@ rsvpForm.addEventListener(
       );
 
 
-      rsvpStatusMessage.textContent =
-        "Resposta enviada correctament ♡";
+      // La resposta ja és a Supabase; un error de correu no la desfà.
+      try {
 
-      window.alert(
-        "Resposta enviada correctament ♡ Moltíssimes gràcies!"
-      );
+        // Mantén aquests IDs sincronitzats amb el formulari de finde.js.
+        await emailjs.send(
+          "service_i57c1i2",
+          "template_qrsz62m",
+          {
+            guest_name:
+              guestNameInput.value.trim(),
+            message:
+              formatRsvpEmail(formData)
+          }
+        );
+
+        rsvpStatusMessage.textContent =
+          "Resposta enviada correctament ♡";
+
+        window.alert(
+          "Resposta enviada correctament ♡ Moltíssimes gràcies!"
+        );
+
+      } catch (emailError) {
+
+        console.error(
+          "Error enviant el correu RSVP:",
+          emailError
+        );
+
+        rsvpStatusMessage.textContent =
+          "La resposta s'ha guardat correctament, però no s'ha pogut enviar el correu de notificació. Si us plau, contacteu-nos ♡";
+
+        window.alert(
+          "La resposta s'ha guardat a la base de dades, però no s'ha pogut enviar el correu de notificació."
+        );
+      }
 
 
     } catch (error) {

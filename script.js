@@ -2,6 +2,7 @@
 // SUPABASE
 // ==========================================
 
+// Configuració pública; si canvies de projecte, actualitza també invitacio.js.
 const SUPABASE_URL =
   "https://wfansspjzumocoyjfxap.supabase.co";
 
@@ -76,21 +77,26 @@ envelopeButton.addEventListener(
     // Busquem coincidències
     // ------------------------------
 
-    const { data, error } =
-      await supabaseClient.rpc(
-        "find_guests",
-        {
-          guest_name: name,
-          guest_surname: surname
-        }
-      );
+    let data;
 
+    try {
 
-    // ------------------------------
-    // Error de Supabase
-    // ------------------------------
+      const result =
+        await supabaseClient.rpc(
+          "find_guests",
+          {
+            guest_name: name,
+            guest_surname: surname
+          }
+        );
 
-    if (error) {
+      if (result.error) {
+        throw result.error;
+      }
+
+      data = result.data;
+
+    } catch (error) {
 
       console.error(
         "Error buscant el convidat:",

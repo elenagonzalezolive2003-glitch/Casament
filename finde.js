@@ -34,6 +34,7 @@ const fullGuestName =
 // EMAILJS
 // ==========================================
 
+// Clau pública del client EmailJS; els IDs de servei i plantilla són al send().
 emailjs.init({
   publicKey: "dHdsT50ZH6ki086dD" // Clau pública d'EmailJS
 });
@@ -78,6 +79,7 @@ requestsForm.addEventListener(
 
     try {
 
+      // Mantén aquests IDs sincronitzats amb el correu RSVP d'invitacio.js.
       await emailjs.send(
         "service_i57c1i2",
         "template_qrsz62m",
