@@ -185,6 +185,60 @@ h1 {
   opacity: 1;
 }
 
+.impostor-dialog {
+  position: fixed;
+  width: min(90vw, 440px);
+  padding: 38px 28px 28px;
+
+  border: 1px solid rgba(80, 65, 45, 0.3);
+  background: rgba(255, 250, 240, 0.98);
+
+  color: #3d342e;
+  text-align: center;
+
+  box-shadow: 0 12px 40px rgba(35, 29, 23, 0.25);
+}
+
+.impostor-dialog::backdrop {
+  background: rgba(35, 29, 23, 0.55);
+}
+
+.impostor-dialog p {
+  margin: 0 0 22px;
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.impostor-close {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+
+  border: 0;
+  background: transparent;
+
+  color: #3d342e;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.impostor-cancel {
+  padding: 10px 20px;
+
+  border: 1px solid #61664A;
+  background: #61664A;
+
+  color: #f8f5ef;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+
+  cursor: pointer;
+}
+
 /* =========================
    SELECTOR CONVIDAT DUPLICAT
    ========================= */

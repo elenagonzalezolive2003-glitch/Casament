@@ -74,6 +74,33 @@
 
   </main>
 
+  <dialog
+    id="impostorDialog"
+    class="impostor-dialog"
+    aria-labelledby="impostorMessage"
+  >
+    <button
+      type="button"
+      id="impostorContinue"
+      class="impostor-close"
+      aria-label="Tancar i continuar"
+    >
+      ×
+    </button>
+
+    <p id="impostorMessage">
+      Jaja, molt divertit, et pensaves que no pensariem que algu es faria passar per els nuvis??
+    </p>
+
+    <button
+      type="button"
+      id="impostorCancel"
+      class="impostor-cancel"
+    >
+      Upps ho sento
+    </button>
+  </dialog>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="script.js"></script>
 

@@ -32,6 +32,15 @@ const guestSurnameInput =
 const guestMessage =
   document.querySelector("#guestMessage");
 
+const impostorDialog =
+  document.querySelector("#impostorDialog");
+
+const impostorContinueButton =
+  document.querySelector("#impostorContinue");
+
+const impostorCancelButton =
+  document.querySelector("#impostorCancel");
+
 
 // ==========================================
 // OBRIR INVITACIÓ
@@ -47,7 +56,6 @@ envelopeButton.addEventListener(
     const surname =
       guestSurnameInput.value.trim();
 
-
     // ------------------------------
     // Comprovem que hagin escrit nom
     // ------------------------------
@@ -61,106 +69,204 @@ envelopeButton.addEventListener(
       return;
     }
 
+    const coupleGuest =
+      getCoupleGuest(name, surname);
 
-    // ------------------------------
-    // Evitem dobles clics
-    // ------------------------------
+    if (coupleGuest) {
+      envelopeButton.disabled = true;
+      impostorDialog.showModal();
+      return;
+    }
 
-    envelopeButton.disabled = true;
+    await findGuest(name, surname);
+  }
+);
 
-    showMessage(
-      "Buscant la vostra invitació..."
-    );
+impostorContinueButton.addEventListener(
+  "click",
+  () => {
+    impostorDialog.close("continue");
+  }
+);
 
+impostorCancelButton.addEventListener(
+  "click",
+  () => {
+    impostorDialog.close("cancel");
+  }
+);
 
-    // ------------------------------
-    // Busquem coincidències
-    // ------------------------------
+impostorDialog.addEventListener(
+  "cancel",
+  event => {
+    event.preventDefault();
+  }
+);
 
-    let data;
-
-    try {
-
-      const result =
-        await supabaseClient.rpc(
-          "find_guests",
-          {
-            guest_name: name,
-            guest_surname: surname
-          }
+impostorDialog.addEventListener(
+  "close",
+  async () => {
+    if (impostorDialog.returnValue === "continue") {
+      const coupleGuest =
+        getCoupleGuest(
+          guestNameInput.value.trim(),
+          guestSurnameInput.value.trim()
         );
 
-      if (result.error) {
-        throw result.error;
+      if (coupleGuest) {
+        await findGuest(
+          coupleGuest.name,
+          coupleGuest.surname
+        );
       }
 
-      data = result.data;
-
-    } catch (error) {
-
-      console.error(
-        "Error buscant el convidat:",
-        error
-      );
-
-      showMessage(
-        "Ups! Alguna cosa no ha anat bé. Torneu-ho a provar ♡"
-      );
-
-      envelopeButton.disabled = false;
-
       return;
     }
 
+    guestNameInput.value = "";
+    guestSurnameInput.value = "";
+    envelopeButton.disabled = false;
+    document.querySelector("#guest-selector")?.remove();
+    showMessage("");
+  }
+);
 
-    const guests =
-      Array.isArray(data)
-        ? data
-        : [];
+function getCoupleGuest(name, surname) {
+  const normalize =
+    value =>
+      value
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toLocaleLowerCase("ca");
+
+  const normalizedName =
+    normalize(name);
+
+  const normalizedSurname =
+    normalize(surname);
+
+  if (
+    normalizedName === "lluc" &&
+    normalizedSurname === "herrera"
+  ) {
+    return {
+      name: "Lluc",
+      surname: "Herrera"
+    };
+  }
+
+  if (normalizedName === "elena" &&
+    normalizedSurname === "gonzalez"
+  ) {
+    return {
+      name: "Elena",
+      surname: "González"
+    };
+  }
+
+  return null;
+}
+
+async function findGuest(name, surname) {
+  // ------------------------------
+  // Evitem dobles clics
+  // ------------------------------
+
+  envelopeButton.disabled = true;
+
+  showMessage(
+    "Buscant la vostra invitació..."
+  );
 
 
-    // ======================================
-    // 0 RESULTATS
-    // ======================================
+  // ------------------------------
+  // Busquem coincidències
+  // ------------------------------
 
-    if (guests.length === 0) {
+  let data;
 
-      showMessage(
-        "No us hem trobat a la llista. Reviseu el nom i el cognom ♡"
+  try {
+
+    const result =
+      await supabaseClient.rpc(
+        "find_guests",
+        {
+          guest_name: name,
+          guest_surname: surname
+        }
       );
 
-      envelopeButton.disabled = false;
-
-      return;
+    if (result.error) {
+      throw result.error;
     }
 
+    data = result.data;
 
-    // ======================================
-    // 1 RESULTAT
-    // ======================================
+  } catch (error) {
 
-    if (guests.length === 1) {
+    console.error(
+      "Error buscant el convidat:",
+      error
+    );
 
-      await selectGuest(
-        guests[0]
-      );
-
-      return;
-    }
-
-
-    // ======================================
-    // MÉS D'UN RESULTAT
-    // ======================================
+    showMessage(
+      "Ups! Alguna cosa no ha anat bé. Torneu-ho a provar ♡"
+    );
 
     envelopeButton.disabled = false;
 
-    showGuestSelector(
-      guests
+    return;
+  }
+
+
+  const guests =
+    Array.isArray(data)
+      ? data
+      : [];
+
+
+  // ======================================
+  // 0 RESULTATS
+  // ======================================
+
+  if (guests.length === 0) {
+
+    showMessage(
+      "No us hem trobat a la llista. Reviseu el nom i el cognom ♡"
     );
 
+    envelopeButton.disabled = false;
+
+    return;
   }
-);
+
+
+  // ======================================
+  // 1 RESULTAT
+  // ======================================
+
+  if (guests.length === 1) {
+
+    await selectGuest(
+      guests[0]
+    );
+
+    return;
+  }
+
+
+  // ======================================
+  // MÉS D'UN RESULTAT
+  // ======================================
+
+  envelopeButton.disabled = false;
+
+  showGuestSelector(
+    guests
+  );
+}
 
 
 // ==========================================
@@ -198,6 +304,11 @@ async function selectGuest(guest) {
     String(
       guest.max_party_size || 1
     )
+  );
+
+  sessionStorage.setItem(
+    "canStay",
+    guest.can_stay === true ? "true" : "false"
   );
 
   sessionStorage.setItem(
@@ -473,7 +584,8 @@ function showMessage(message) {
   guestMessage.textContent =
     message;
 
-  guestMessage.classList.add(
-    "visible"
+  guestMessage.classList.toggle(
+    "visible",
+    Boolean(message)
   );
 }

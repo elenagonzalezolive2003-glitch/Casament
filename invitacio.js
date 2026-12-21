@@ -131,6 +131,9 @@ const maxPartySize =
     ? storedMaxPartySize
     : 1;
 
+const canStay =
+  sessionStorage.getItem("canStay") === "true";
+
 function formatPersonName(text) {
 
   return text
@@ -161,6 +164,12 @@ const guestCountSelect =
 
 const sameNightsField =
   document.querySelector("#same-nights-field");
+
+const mainStaySelect =
+  document.querySelector("#main-stay");
+
+const mainStayField =
+  mainStaySelect?.closest(".rsvp-field");
 
 const extraGuestsContainer =
   document.querySelector("#extra-guests");
@@ -274,6 +283,21 @@ function buildGuestCountOptions() {
 
 
 buildGuestCountOptions();
+
+if (!canStay) {
+  if (mainStayField) {
+    mainStayField.hidden = true;
+  }
+
+  sameNightsField.hidden = true;
+
+  document
+    .querySelectorAll('input[name="same-nights"]')
+    .forEach(input => {
+      input.checked = false;
+    });
+}
+
 loadPreviousRsvp();
 
 
@@ -332,7 +356,7 @@ function updateExtraGuests() {
   }
 
 
-  sameNightsField.hidden = false;
+  sameNightsField.hidden = !canStay;
 
 
   // Guardem dades escrites abans de regenerar
@@ -381,7 +405,7 @@ function updateExtraGuests() {
     let nightsQuestion = "";
 
 
-    if (sameNights === "no") {
+    if (canStay && sameNights === "no") {
 
       nightsQuestion = `
 
@@ -640,10 +664,10 @@ async function loadPreviousRsvp() {
     mainGuest.allergies || "";
 
 
-  document.querySelector(
-    "#main-stay"
-  ).value =
-    mainGuest.stay || "";
+  if (canStay && mainStaySelect) {
+    mainStaySelect.value =
+      mainGuest.stay || "";
+  }
 
 
   document.querySelector(
@@ -697,6 +721,7 @@ async function loadPreviousRsvp() {
   // ======================================
 
   const everyoneSameStay =
+    canStay &&
     extraGuests.every(
       guest =>
         guest.stay ===
@@ -704,22 +729,24 @@ async function loadPreviousRsvp() {
     );
 
 
-  const sameNightsValue =
-    everyoneSameStay
-      ? "yes"
-      : "no";
+  if (canStay) {
+    const sameNightsValue =
+      everyoneSameStay
+        ? "yes"
+        : "no";
 
 
-  const sameNightsRadio =
-    document.querySelector(
-      `input[name="same-nights"][value="${sameNightsValue}"]`
-    );
+    const sameNightsRadio =
+      document.querySelector(
+        `input[name="same-nights"][value="${sameNightsValue}"]`
+      );
 
 
-  if (sameNightsRadio) {
+    if (sameNightsRadio) {
 
-    sameNightsRadio.checked =
-      true;
+      sameNightsRadio.checked =
+        true;
+    }
   }
 
 
@@ -792,7 +819,7 @@ async function loadPreviousRsvp() {
 
         // Si no dormien tots igual
 
-        if (!everyoneSameStay) {
+        if (canStay && !everyoneSameStay) {
 
           const stayInput =
             document.querySelector(
@@ -1508,12 +1535,12 @@ function collectFormData() {
 
 
   const mainStay =
-    document
-      .querySelector("#main-stay")
-      .value;
+    canStay
+      ? mainStaySelect?.value || null
+      : null;
 
 
-  if (!mainStay) {
+  if (canStay && !mainStay) {
 
     window.alert(
       "Selecciona quines nits et quedaràs ♡"
@@ -1546,7 +1573,7 @@ function collectFormData() {
   let sameNights = null;
 
 
-  if (totalGuests > 1) {
+  if (canStay && totalGuests > 1) {
 
     sameNights =
       document.querySelector(
@@ -1612,10 +1639,10 @@ function collectFormData() {
 
 
     let stay =
-      mainStay;
+      canStay ? mainStay : null;
 
 
-    if (sameNights === "no") {
+    if (canStay && sameNights === "no") {
 
       stay =
         document
