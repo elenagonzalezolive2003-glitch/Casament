@@ -134,6 +134,12 @@ const maxPartySize =
 const canStay =
   sessionStorage.getItem("canStay") === "true";
 
+document
+  .querySelectorAll(".weekend-transition, .weekend-section")
+  .forEach(section => {
+    section.hidden = !canStay;
+  });
+
 function formatPersonName(text) {
 
   return text

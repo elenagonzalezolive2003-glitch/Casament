@@ -1871,8 +1871,8 @@ body {
   .gift-back-note:first-child {
     position: absolute;
 
-    left: 10%;
-    top: 31%;
+    left: 11%;
+    top: 30%;
 
     width: 36%;
 
@@ -1903,10 +1903,10 @@ body {
   .gift-back-note:last-child {
     position: absolute;
 
-    left: 42%;
+    left: 39%;
     top: 55%;
 
-    width: 50%;
+    width: 53%;
 
     margin: 0;
 
@@ -2171,8 +2171,8 @@ body {
 
   .gift-back-note:first-child {
     position: absolute;
-    left: 63%;
-    top: 38%;
+    left: 64%;
+    top: 37%;
     width: 24%;
     margin: 0;
     font-size: clamp(13px, 1.3vw, 17px);
@@ -2184,9 +2184,9 @@ body {
 
   .gift-back-note:last-child {
     position: absolute;
-    left: 4%;
+    left: 1%;
     top: 62%;
-    width: 50%;
+    width: 53%;
     margin: 0;
     font-size: clamp(13px, 1.3vw, 17px);
     line-height: 1.35;

@@ -5,6 +5,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <script>
+    if (sessionStorage.getItem("canStay") !== "true") {
+      window.location.replace("invitacio.html");
+    }
+  </script>
+
   <title>Cap de setmana | Lluc i Elena</title>
   <meta
     name="description"
@@ -157,8 +163,7 @@
             </p>
 
             <p>
-              També hi ha una zona de serveis comuns amb rentadora,
-              assecadora, forn, congelador i planxa.
+              També hi ha una zona de serveis comuns amb rentadora, forn, congelador i planxa.
             </p>
 
             <p>
