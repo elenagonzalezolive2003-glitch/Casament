@@ -1138,7 +1138,7 @@ body {
 .gift-back-note:first-child {
   position: absolute;
   left: 7%;
-  top: 19%;
+  top: 23%;
   width: 48%;
   margin: 0;
   font-size: clamp(13px, 4.2vw, 18px);
@@ -1752,8 +1752,8 @@ body {
 
     z-index: 8;
 
-    left: calc(100% - 40px);
-    top: -60px;
+    left: calc(100% - 65px);
+    top: -35px;
 
     margin: 0;
 
@@ -1948,10 +1948,10 @@ body {
   .gift-back-note:last-child {
     position: absolute;
 
-    left: 22%;
-    top: 52%;
+    left: 14%;
+    top: 54%;
 
-    width: 77%;
+    width: 82%;
 
     margin: 0;
 
@@ -2012,13 +2012,14 @@ body {
 
   .invitation-scene {
     width: min(94vw, 1000px);
-    min-height: clamp(940px, calc(75vw + 80px), 1060px);
+    min-height: clamp(1010px, calc(75vw + 150px), 1130px);
   }
 
   .olive-plant {
-    width: clamp(260px, 24vw, 320px);
-    left: clamp(32px, 5vw, 70px);
-    bottom: 95px;
+    width: clamp(380px, 34vw, 460px);
+    left: clamp(-140px, -10vw, -80px);
+    bottom: clamp(150px, 14vw, 200px);
+    z-index: 3;
   }
 
   .open-envelope {
@@ -2027,14 +2028,14 @@ body {
 
   .postcard-wrapper {
     width: min(56vw, 640px);
-    top: clamp(420px, 39vw, 460px);
-    left: 59%;
+    top: clamp(450px, 41vw, 500px);
+    left: 60%;
     transform: translateX(-50%) rotate(-6deg);
   }
 
   .postcard-names {
-    left: 16%;
-    top: 20%;
+    left: 17%;
+    top: 24%;
     transform: none;
     font-size: clamp(88px, 8vw, 116px);
     line-height: 0.88;
@@ -2062,7 +2063,7 @@ body {
     right: 10%;
     top: 50%;
     transform: translateY(-50%);
-    font-size: clamp(36px, 3.8vw, 46px);
+    font-size: clamp(38px, 4vw, 48px);
   }
 
   .date-line {
@@ -2193,13 +2194,14 @@ body {
 
   .gift-click-hint {
     left: calc(100% - 40px);
-    top: 10px;
-    font-size: clamp(48px, 5vw, 60px);
+    top: 38px;
+    font-size: clamp(68px, 6vw, 88px);
+    white-space: nowrap;
     transform: translateX(-50%) rotate(-6deg);
   }
 
   .gift-click-arrow-image {
-    width: clamp(120px, 12vw, 150px);
+    width: clamp(160px, 15vw, 210px);
   }
 
   .gifts-details-title {
@@ -2228,10 +2230,10 @@ body {
   .gift-back-note:first-child {
     position: absolute;
     left: 7%;
-    top: 19%;
-    width: 48%;
+    top: 27%;
+    width: 42%;
     margin: 0;
-    font-size: clamp(13px, 4.2vw, 18px);
+    font-size: clamp(22px, 2.4vw, 30px);
     line-height: 1.35;
     text-align: center;
     color: #514238;
@@ -2241,10 +2243,10 @@ body {
   .gift-back-note:last-child {
     position: absolute;
     left: 22%;
-    top: 52%;
+    top: 60%;
     width: 77%;
     margin: 0;
-    font-size: clamp(11px, 4vw, 17px);
+    font-size: clamp(20px, 2.2vw, 28px);
     line-height: 1.35;
     text-align: center;
     color: #514238;
