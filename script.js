@@ -62,12 +62,25 @@ envelopeButton.addEventListener(
 
     if (!name || !surname) {
 
-      showMessage(
-        "Abans d’obrir la invitació, digueu-nos qui sou ♡"
+      const missingInputs = [];
+
+      if (!name) {
+        missingInputs.push(guestNameInput);
+      }
+
+      if (!surname) {
+        missingInputs.push(guestSurnameInput);
+      }
+
+      showNameValidationError(
+        "Abans d’obrir la invitació, digueu-nos qui sou ♡",
+        missingInputs
       );
 
       return;
     }
+
+    clearNameValidation();
 
     const coupleGuest =
       getCoupleGuest(name, surname);
@@ -233,8 +246,9 @@ async function findGuest(name, surname) {
 
   if (guests.length === 0) {
 
-    showMessage(
-      "No us hem trobat a la llista. Reviseu el nom i el cognom ♡"
+    showNameValidationError(
+      "No us hem trobat a la llista. Reviseu el nom i el cognom ♡",
+      [guestNameInput, guestSurnameInput]
     );
 
     envelopeButton.disabled = false;
@@ -579,13 +593,49 @@ function showGuestSelector(guests) {
 // MISSATGES
 // ==========================================
 
-function showMessage(message) {
+function showNameValidationError(message, invalidInputs) {
+  clearNameValidation();
+
+  invalidInputs.forEach(input => {
+    input.classList.add("is-invalid");
+    input.setAttribute("aria-invalid", "true");
+  });
+
+  showMessage(message, true);
+}
+
+function clearNameValidation() {
+  [guestNameInput, guestSurnameInput].forEach(input => {
+    input.classList.remove("is-invalid");
+    input.setAttribute("aria-invalid", "false");
+  });
+}
+
+function showMessage(message, isError = false) {
 
   guestMessage.textContent =
     message;
+
+  guestMessage.classList.toggle(
+    "is-error",
+    isError
+  );
 
   guestMessage.classList.toggle(
     "visible",
     Boolean(message)
   );
 }
+
+[guestNameInput, guestSurnameInput].forEach(input => {
+  input.addEventListener("input", () => {
+    const hadError =
+      guestMessage.classList.contains("is-error");
+
+    clearNameValidation();
+
+    if (hadError) {
+      showMessage("");
+    }
+  });
+});

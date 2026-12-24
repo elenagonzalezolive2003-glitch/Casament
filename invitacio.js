@@ -2063,3 +2063,31 @@ giftImage.addEventListener(
 
   }
 );
+
+const giftCopyButton =
+  document.querySelector("#giftCopyButton");
+
+const giftCopyStatus =
+  document.querySelector("#giftCopyStatus");
+
+const giftIban =
+  document.querySelector(".gift-iban");
+
+giftCopyButton.addEventListener(
+  "click",
+  async () => {
+    try {
+      await navigator.clipboard.writeText(
+        giftIban.textContent.trim()
+      );
+
+      giftCopyStatus.textContent =
+        "Copiat al porta-retalls.";
+    } catch (error) {
+      console.error("Error copiant l'IBAN:", error);
+
+      giftCopyStatus.textContent =
+        "No s'ha pogut copiar. Manteniu premut l'IBAN per seleccionar-lo.";
+    }
+  }
+);

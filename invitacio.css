@@ -306,12 +306,12 @@ body {
 }
 
 .countdown {
-  display: flex;
-
-  justify-content: center;
-  align-items: flex-start;
-
-  gap: 35px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(4px, 2.4vw, 24px);
+  width: min(100%, 650px);
+  margin: 0 auto;
 }
 
 .countdown-item {
@@ -323,11 +323,11 @@ body {
 
 .countdown-number {
   display: block;
-  min-width: 2ch;
+  min-width: 0;
 
   font-family: Georgia, "Times New Roman", serif;
 
-  font-size: 62px;
+  font-size: clamp(32px, 11vw, 78px);
   font-weight: 700;
 
   font-variant-numeric: tabular-nums;
@@ -343,7 +343,7 @@ body {
 
   font-family: "Tangerine", cursive;
 
-  font-size: 25px;
+  font-size: clamp(25px, 8vw, 34px);
   font-weight: 400;
 
   line-height: 1;
@@ -1133,6 +1133,41 @@ body {
   letter-spacing: 0.08em;
 }
 
+.gift-copy-button {
+  min-height: 42px;
+  margin-top: 8px;
+  padding: 8px 14px;
+  border: 1px solid rgba(70, 83, 63, 0.62);
+  border-radius: 999px;
+  background: rgba(248, 245, 239, 0.88);
+  color: #46533f;
+  font: inherit;
+  font-size: 0.88em;
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.gift-copy-button:hover {
+  background: #46533f;
+  color: #f8f5ef;
+}
+
+.gift-copy-button:focus-visible {
+  outline: 2px solid #46533f;
+  outline-offset: 3px;
+}
+
+.gift-copy-status {
+  display: block;
+  min-height: 1.2em;
+  margin-top: 4px;
+  font-size: 0.78em;
+}
+
 .gifts-content.show-back-content .gift-back-notes {
   opacity: 1;
   visibility: visible;
@@ -1416,21 +1451,17 @@ body {
 
   .countdown-title {
     margin-bottom: 2px;
-
-    font-size: 30px;
-  }
-
-  .countdown {
-    gap: clamp(4px, 2vw, 10px);
+    font-size: clamp(16px, 6vw, 30px);
+    letter-spacing: clamp(0.04em, 1.2vw, 0.20em);
   }
 
   .countdown-number {
-    font-size: clamp(36px, 12vw, 54px);
+    font-size: clamp(22px, 10vw, 54px);
     line-height: 1.2;
   }
 
   .countdown-label {
-    font-size: clamp(34px, 11vw, 40px);
+    font-size: clamp(25px, 8vw, 34px);
   }
 
 
@@ -2033,10 +2064,6 @@ body {
     font-size: 20px;
   }
 
-  .countdown {
-    gap: 48px;
-  }
-
   .countdown-number {
     font-size: 78px;
   }
@@ -2202,33 +2229,5 @@ body {
     letter-spacing: normal;
     color: inherit;
     text-decoration: none;
-  }
-}
-
-@media (max-width: 320px) {
-  .countdown {
-    gap: 8px;
-  }
-
-  .countdown-number {
-    font-size: 34px;
-  }
-
-  .countdown-label {
-    font-size: 30px;
-  }
-}
-
-@media (max-width: 280px) {
-  .countdown {
-    gap: 4px;
-  }
-
-  .countdown-number {
-    font-size: 30px;
-  }
-
-  .countdown-label {
-    font-size: 28px;
   }
 }
