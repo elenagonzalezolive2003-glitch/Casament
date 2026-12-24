@@ -1977,8 +1977,8 @@ function flipGiftImage() {
 
       giftImage.src =
         giftShowsBack
-          ? "images/regalos-detras.png"
-          : "images/regalos-delante.png";
+          ? "images/regalos-detras.webp"
+          : "images/regalos-delante.webp";
 
 
       giftImage.alt =

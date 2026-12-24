@@ -597,6 +597,7 @@ function showNameValidationError(message, invalidInputs) {
   clearNameValidation();
 
   invalidInputs.forEach(input => {
+    void input.offsetWidth;
     input.classList.add("is-invalid");
     input.setAttribute("aria-invalid", "true");
   });
