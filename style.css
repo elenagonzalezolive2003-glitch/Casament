@@ -398,3 +398,57 @@ h1 {
     max-width: 400px;
   }
 }
+
+@media (min-width: 1024px) {
+  .hero {
+    padding: clamp(48px, 5vw, 72px) 32px;
+  }
+
+  .content {
+    width: min(100%, 640px);
+  }
+
+  .small-title {
+    margin-bottom: 28px;
+    font-size: clamp(18px, 1.8vw, 22px);
+    letter-spacing: 0.08em;
+  }
+
+  h1 {
+    margin-bottom: 36px;
+    font-size: clamp(112px, 10.5vw, 140px);
+  }
+
+  .open-text {
+    margin-bottom: 14px;
+    font-size: 20px;
+  }
+
+  .envelope {
+    width: min(54vw, 480px);
+    max-width: 480px;
+  }
+
+  .guest-form {
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  .guest-input {
+    padding: 12px 14px;
+    font-size: 18px;
+  }
+
+  .guest-name {
+    width: 175px;
+  }
+
+  .guest-surname {
+    width: 235px;
+  }
+
+  .guest-message {
+    margin-top: 12px;
+    font-size: 16px;
+  }
+}
